@@ -5,6 +5,7 @@
     "tags": "tags",
     "released": "text",
     "applied": "date",
+    "date": "text",
     "interview_dates": "multitext",
     "remote": "checkbox",
     "recruited": "checkbox",

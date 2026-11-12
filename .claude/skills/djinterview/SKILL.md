@@ -1,6 +1,6 @@
 ---
 name: djinterview
-description: Add a new interview to a job application. Creates the next `Applications/{Application}/Interviews/{n}/{n}.md` note, linked to its application through its `application` field, then runs `djtrans` on it to file and grade `./transcript.txt` if there is one. Takes the application note's name and the interview's date/time (e.g. `People Data Labs 2026-11-10 14:00 - 15:00`).
+description: Add a new interview to a job application. Creates the next `Applications/{Application}/Interviews/{n}/{n}.md` note, linked to its application through its `application` field, then runs `djtrans` on it to file and grade `./transcript.txt` if there is one. Takes the application note's name and the interview's date/time (e.g. `People Data Labs 2026-11-10 14:00 - 15:00`), written to the note as ISO 8601 with the UTC offset.
 argument-hint: <application-note-name> <date/time>
 ---
 
@@ -15,7 +15,7 @@ Follow the steps below in order. A step that says STOP ends the run.
 ## Constraints
 
 - The assistant MUST use only Claude Code's built-in tools (Bash, Read, Edit, Write, and Skill for `djtrans` in Step 5). It MUST NOT write or run scripts.
-- The Bash tool MUST be used only to run `date "+%Y-%m-%d %H:%M"`, read-only commands (`ls`, `test -e`), `mkdir -p` for the new interview's folder, and the commit in Step 4 (`git add`, `git commit`).
+- The Bash tool MUST be used only to run `date` (Step 1, and `date "+%Y-%m-%d %H:%M"` for `{now}`), read-only commands (`ls`, `test -e`), `mkdir -p` for the new interview's folder, and the commit in Step 4 (`git add`, `git commit`).
 - The assistant creates exactly one file, the new interview note (`djtrans` then adds the transcript). It MUST NOT modify the application note.
 - The assistant commits only the new interview note, in Step 4. It MUST NOT push.
 
@@ -31,7 +31,11 @@ Follow the steps below in order. A step that says STOP ends the run.
 - Resolve `{Application}` to an application folder in `Applications/` (`ls`), matching case-insensitively, and use that folder's casing. The note is `Applications/{Application}/{Application}.md`.
 - If the application or the date is missing, the assistant MUST STOP and ask for it.
 - If no matching note exists, the assistant MUST STOP with one line naming the missing file.
-- Normalize `{date}` to the vault's format: `YYYY-MM-DD HH:mm`, or `YYYY-MM-DD HH:mm - HH:mm` when an end time is given, in 24-hour time. If the user gave a relative date ("next Tuesday"), resolve it against `date "+%Y-%m-%d %H:%M"`.
+- Normalize `{date}` to ISO 8601 with the UTC offset, in 24-hour time:
+  - `YYYY-MM-DDTHH:mm±HH:MM`, e.g. `2026-11-17T13:00-06:00`
+  - with an end time, an interval whose end gives only the time: `YYYY-MM-DDTHH:mm±HH:MM/HH:mm`, e.g. `2026-11-17T13:00-06:00/13:45`
+- If the user gave a relative date ("next Tuesday"), resolve it against `date "+%Y-%m-%d %H:%M"`.
+- The offset is the system time zone's offset on the interview's date, so DST is accounted for: `date -j -f "%Y-%m-%d %H:%M" "{YYYY-MM-DD HH:mm}" "+%z"` prints e.g. `-0600`, written as `-06:00`. If the user named a different time zone ("2pm Eastern"), use that zone's offset on that date instead (`TZ={IANA zone} date -j -f … "+%z"`), keeping the time as they gave it.
 - Read the whole note.
 
 ## Step 2: Round number
