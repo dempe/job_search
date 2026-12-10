@@ -1,7 +1,7 @@
 ---
 type: job
 applied: 2026-06-30
-outcome:
+outcome: rejected
 job_type: fulltime
 source: 4dayweek.io
 position: Senior Software Engineer, Cloud Platform
@@ -11,8 +11,8 @@ channel: form
 listing: https://job-boards.Greenhouse.Io/signifyd95/jobs/7811547?Utm_source=4dayweek.Io&utm_medium=job-board&utm_campaign=4dayweek.Io&utm_content=4dayweek.Io&ref=4dayweek.Io&source=4dayweek.Io&gh_src=4dayweek.Io
 compensation: $150,000 – $165,000
 title: Signifyd (2)
-date_created: 2026-06-30 17:18
-date_modified: 2026-06-30 17:23
+date_created: "2026-11-09 12:12"
+date_modified: "2026-11-12 17:15"
 ---
 
 ## Questions

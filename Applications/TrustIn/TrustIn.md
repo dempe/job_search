@@ -1,7 +1,7 @@
 ---
 type: job
 applied: 2025-12-04
-outcome:
+outcome: rejected
 job_type: fulltime
 source: wellfound
 position: Distributed Systems Engineer
@@ -18,8 +18,8 @@ blog:
 correspondence:
 compensation: $270k – $350k • 0.1% – 0.5%
 title: TrustIn
-date_created: 2025-12-04 14:27
-date_modified: 2025-12-04 14:27
+date_created: "2026-11-09 12:12"
+date_modified: "2026-11-11 09:47"
 ---
 
 ## Questions
